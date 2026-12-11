@@ -1,25 +1,21 @@
 ---
 import Base from '../layouts/Base.astro'
 import TopoMap from '../components/organisms/TopoMap.astro'
-import { getCollection } from 'astro:content'
+import { getMapCases } from '../lib/cases'
 
-// Seules les études qui ont une position sur la carte, dans l'ordre du sentier
-const items = (await getCollection('work'))
-  .filter((entry) => entry.data.map)
-  .sort((a, b) => (a.data.order ?? 0) - (b.data.order ?? 0))
-  .map((entry) => ({
-    slug: entry.id,
-    title: entry.data.title,
-    x: entry.data.map!.x,
-    y: entry.data.map!.y,
-  }))
+const items = (await getMapCases()).map((entry) => ({
+  slug: entry.id,
+  title: entry.data.title,
+  x: entry.data.map!.x,
+  y: entry.data.map!.y,
+}))
 ---
 
 <Base headerOverlay>
   <TopoMap items={items}>
     <div class="home-intro">
       <h1>Product design, design systems and the path in between.</h1>
-      <p>Web Product Manager and Product Owner at UniDistance Suisse. Former art director, psychologist by training, developer when needed.</p>
+      <p>Senior Product Designer from Switzerland. Former advertising copywriter, UX/UI Designer by training, developer when needed.</p>
     </div>
   </TopoMap>
 </Base>

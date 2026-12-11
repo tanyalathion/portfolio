@@ -1,5 +1,6 @@
 @use 'tokens';
 @use 'base';
+@use 'transitions';
 
 // Atomes
 @use 'components/chip';
@@ -7,6 +8,7 @@
 
 // Molécules
 @use 'components/nav';
+@use 'components/case-nav';
 
 // Organismes
 @use 'components/header';
@@ -15,3 +17,4 @@
 
 // Pages
 @use 'components/home';
+@use 'components/case';

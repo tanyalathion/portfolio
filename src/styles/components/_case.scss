@@ -1,0 +1,206 @@
+@use '../tokens' as *;
+@use '../typography' as *;
+
+// Une colonne de lecture de 680 px, des visuels qui débordent à 1040 px
+$measure: 680px;
+$wide: 1040px;
+
+.case {
+  padding: 72px 24px 120px;
+  view-transition-name: case-body;
+
+  @media (max-width: $bp-mobile) {
+    padding: 40px $gutter-mobile 96px;
+  }
+}
+
+.case-hero {
+  max-width: $measure;
+  margin: 0 auto;
+
+  &__category {
+    margin-bottom: 20px;
+    font-size: 14px;
+    font-weight: 500;
+    color: $ink-faint;
+  }
+
+  h1 {
+    @include h1($h1-size-case);
+  }
+
+  &__lede {
+    margin-top: 24px;
+    font-size: 24px;
+    line-height: 1.45;
+    letter-spacing: -0.005em;
+    color: $ink-muted;
+
+    @media (max-width: $bp-mobile) {
+      font-size: 20px;
+    }
+  }
+
+  &__meta {
+    margin: 40px 0 0;
+    padding: 20px 0;
+    border-top: 1px solid $line;
+    border-bottom: 1px solid $line;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px 24px;
+
+    @media (max-width: $bp-mobile) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  &__meta-item {
+    &--wide {
+      grid-column: span 2;
+    }
+
+    dt {
+      font-size: 13px;
+      color: $ink-faint;
+    }
+
+    dd {
+      margin: 4px 0 0;
+      font-size: 15px;
+      line-height: 1.4;
+      font-weight: 500;
+    }
+  }
+
+  &__summary {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 2.5px dashed $ink;
+    display: grid;
+    gap: 28px;
+
+    p {
+      font-size: 22px;
+      line-height: 1.45;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+    }
+  }
+
+  &__label {
+    @include label;
+    margin-bottom: 8px;
+    color: $ink-faint;
+  }
+}
+
+// Le contenu Markdown
+.prose {
+  max-width: $measure;
+  margin: 64px auto 0;
+  font-size: $text-read;
+  line-height: $text-read-leading;
+  color: #2A2925;
+
+  @media (max-width: $bp-mobile) {
+    font-size: $text-read-mobile;
+  }
+
+  > * + * {
+    margin-top: 1.35em;
+  }
+
+  h2 {
+    margin-top: 2.6em;
+    color: $ink;
+  }
+
+  h3 {
+    @include h3(21px);
+    margin-top: 2em;
+    color: $ink;
+
+    @media (max-width: $bp-mobile) {
+      font-size: 19px;
+    }
+  }
+
+  h2 + *,
+  h3 + * {
+    margin-top: .6em;
+  }
+
+  a {
+    border-bottom: 1.5px dashed currentColor;
+  }
+
+  strong {
+    font-weight: 600;
+    color: $ink;
+  }
+
+  ul,
+  ol {
+    padding-left: 1.3em;
+
+    li + li {
+      margin-top: .5em;
+    }
+  }
+
+  ol li::marker {
+    font-weight: 600;
+    color: $map-contour;
+  }
+
+  blockquote {
+    margin: 2em 0;
+    padding-top: 20px;
+    border-top: 2.5px dashed $ink;
+    font-size: 24px;
+    line-height: 1.4;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    color: $ink;
+
+    p + p {
+      margin-top: 1em;
+    }
+  }
+
+  // Les images sortent de la colonne pour respirer
+  p:has(> img) {
+    width: min(#{$wide}, calc(100vw - 48px));
+    margin-left: 50%;
+    transform: translateX(-50%);
+  }
+
+  img {
+    width: 100%;
+    border-radius: $radius-ui;
+  }
+
+  // La ligne _en italique_ juste sous une image devient sa légende
+  p:has(> img) + p:has(> em:only-child) {
+    margin-top: 12px;
+    font-size: 14px;
+    line-height: 1.5;
+    color: $ink-faint;
+
+    em {
+      font-style: normal;
+    }
+  }
+
+  .youtube-embed {
+    aspect-ratio: 16 / 9;
+
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      border-radius: $radius-ui;
+    }
+  }
+}

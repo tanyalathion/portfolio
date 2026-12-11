@@ -1,65 +1,42 @@
 ---
 import Base from '../../layouts/Base.astro'
+import CaseNav from '../../components/molecules/CaseNav.astro'
+import CaseHero from '../../components/organisms/CaseHero.astro'
 import { getCollection, render } from 'astro:content'
+import { getMapCases } from '../../lib/cases'
 
 export async function getStaticPaths() {
-  const workItems = await getCollection('work')
-  return workItems.map(item => ({
-    params: { slug: item.id.replace('.md', '') },
-    props: { item }
+  const entries = await getCollection('work')
+  return entries.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
   }))
 }
 
-const { item } = Astro.props
-const { Content, headings: rawHeadings } = await render(item)
-
-const headings = rawHeadings
-  .filter(h => h.depth === 2)
-  .map(h => ({ text: h.text, slug: h.slug }))
-
+const { entry } = Astro.props
+const { Content } = await render(entry)
+const nav = (await getMapCases()).map((c) => ({ slug: c.id, title: c.data.title }))
+const d = entry.data
 ---
 
-<Base title={`${item.data.title} — Tanya Lathion`}>
-
-  <div class="case-header">
-    <a href="/" class="case-back">← Work</a>
-    <span class="case-category">{item.data.category}</span>
+<Base title={`${d.title} — Tanya Lathion`} description={d.subtitle}>
+  <div class="case-bar">
+    <CaseNav current={entry.id} items={nav} />
   </div>
 
-  <div class="case-hero">
-    <h1>{item.data.title}</h1>
-    <p class="case-subtitle">{item.data.subtitle}</p>
-  </div>
-
-  <div class="case-meta">
-    <div class="case-meta__block">
-      <span class="case-meta__label">Year</span>
-      <span>{item.data.year}</span>
+  <article class="case">
+    <CaseHero
+      category={d.category}
+      title={d.title}
+      subtitle={d.subtitle}
+      roles={d.roles}
+      year={d.year}
+      stack={d.stack}
+      challenge={d.challenge}
+      results={d.results}
+    />
+    <div class="prose">
+      <Content />
     </div>
-    <div class="case-meta__block">
-      <span class="case-meta__label">Roles</span>
-      <span>{item.data.roles.join(' · ')}</span>
-    </div>
-    <div class="case-meta__block">
-      <span class="case-meta__label">Stack</span>
-      <span>{item.data.stack.join(' · ')}</span>
-    </div>
-
-  <div class="case-challenge">
-    <span class="case-meta__label">Challenge</span>
-    <p>{item.data.challenge}</p>
-  </div>
-
-  {item.data.results && (
-    <div class="case-results">
-      <span class="case-meta__label">Results</span>
-      <p>{item.data.results}</p>
-    </div>
-  )}
-
-  <div class="case-content">
-    <Content />
-  </div>
-  </div>
-
+  </article>
 </Base>

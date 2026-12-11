@@ -2,8 +2,6 @@
 
 .header {
   width: 100%;
-  max-width: $max-width;
-  margin: 0 auto;
   padding: 24px $gutter;
   display: flex;
   justify-content: space-between;
@@ -24,7 +22,6 @@
     top: 0;
     left: 0;
     right: 0;
-    max-width: none;
     z-index: 6;
     pointer-events: none;
 

@@ -1,0 +1,49 @@
+---
+// En-tête d'une étude : catégorie, titre, chapô, infos, défi et résultats
+interface Props {
+  category: string
+  title: string
+  subtitle: string
+  roles: string[]
+  year: string
+  stack: string[]
+  challenge: string
+  results?: string
+}
+
+const { category, title, subtitle, roles, year, stack, challenge, results } = Astro.props
+---
+
+<header class="case-hero">
+  <p class="case-hero__category">{category}</p>
+  <h1>{title}</h1>
+  <p class="case-hero__lede">{subtitle}</p>
+
+  <dl class="case-hero__meta">
+    <div class="case-hero__meta-item case-hero__meta-item--wide">
+      <dt>Role</dt>
+      <dd>{roles.join(', ')}</dd>
+    </div>
+    <div class="case-hero__meta-item">
+      <dt>Year</dt>
+      <dd>{year}</dd>
+    </div>
+    <div class="case-hero__meta-item">
+      <dt>Tools</dt>
+      <dd>{stack.join(', ')}</dd>
+    </div>
+  </dl>
+
+  <div class="case-hero__summary">
+    <div>
+      <h2 class="case-hero__label">Challenge</h2>
+      <p>{challenge}</p>
+    </div>
+    {results && (
+      <div>
+        <h2 class="case-hero__label">Results</h2>
+        <p>{results}</p>
+      </div>
+    )}
+  </div>
+</header>

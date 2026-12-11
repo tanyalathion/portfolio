@@ -20,6 +20,7 @@ const { slug, title, x, y, active = false } = Astro.props
     href={`/work/${slug}`}
     label={`Open the case study: ${title}`}
     active={active}
+    style={`view-transition-name: pin-${slug}`}
   />
-  <Chip label={title} active={active} data-select />
+  <Chip label={title} active={active} data-select style={`view-transition-name: chip-${slug}`} />
 </div>

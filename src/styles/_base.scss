@@ -7,10 +7,8 @@
   box-sizing: border-box;
 }
 
-html,
 body {
   margin: 0;
-  height: 100%;
 }
 
 body {
@@ -54,7 +52,7 @@ button {
   outline-offset: 3px;
 }
 
-// Une page = un écran : contenu qui s'étire, footer collé en bas
+// Une page = au moins un écran : contenu qui s'étire, footer en bas
 .site {
   min-height: 100vh;
   min-height: 100svh;
@@ -63,8 +61,7 @@ button {
 
   &__main {
     position: relative;
-    flex: 1 1 auto;
-    min-height: 0;
+    flex: 1 0 auto;
     display: flex;
     flex-direction: column;
   }
