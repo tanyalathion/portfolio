@@ -8,6 +8,8 @@ stack: ["TYPO3"]
 tags: ["Information Architecture", "UX Research", "Content Strategy", "Multilingual"]
 challenge: "Lay the foundations of a website that supports Nomen University's ambitions, as the institute prepares its accreditation as a university."
 results: "Shared stakeholder vision before the first mockup, a navigation validated by 100 visitors through tree testing, and a trilingual web writing guide for all contributors."
+order: 2 
+map: { x: 1280, y: 540 }
 ---
 
 ## Context

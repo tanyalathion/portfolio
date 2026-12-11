@@ -1,0 +1,25 @@
+---
+import PinButton from '../atoms/PinButton.astro'
+import Chip from '../atoms/Chip.astro'
+
+// Un projet sur la carte : la loupe ouvre l'étude, l'étiquette rend le projet actif
+interface Props {
+  slug: string
+  title: string
+  x: number
+  y: number
+  active?: boolean
+}
+
+const { slug, title, x, y, active = false } = Astro.props
+---
+
+<div class="marker" data-marker data-x={x} data-y={y}>
+  <PinButton
+    icon="search"
+    href={`/work/${slug}`}
+    label={`Open the case study: ${title}`}
+    active={active}
+  />
+  <Chip label={title} active={active} data-select />
+</div>

@@ -1,7 +1,7 @@
 ---
 import NavPill from '../molecules/NavPill.astro'
 
-// overlay : le header flotte au-dessus de la carte
+// overlay : le header flotte au-dessus de la carte (accueil, Oldies)
 interface Props {
   overlay?: boolean
 }
@@ -10,8 +10,8 @@ const { overlay = false } = Astro.props
 const path = Astro.url.pathname.replace(/\/$/, '') || '/'
 
 const items = [
-  { href: '/', label: 'Projets', active: path === '/' || path.startsWith('/work') },
-  { href: '/parcours', label: 'Parcours', active: path.startsWith('/parcours') },
+  { href: '/', label: 'Projects', active: path === '/' || path.startsWith('/work') },
+  { href: '/parcours', label: 'Background', active: path.startsWith('/parcours') },
   { href: '/oldies', label: 'Oldies', active: path.startsWith('/oldies') },
 ]
 ---

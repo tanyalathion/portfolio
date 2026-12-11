@@ -14,6 +14,8 @@ const work = defineCollection({
     challenge: z.string(),
     results: z.string().optional(),
     hero: z.string().optional(),
+    order: z.number().optional(),
+    map: z.object({ x: z.number(), y: z.number() }).optional(),
   })
 })
 
