@@ -1,43 +1,70 @@
 @use 'tokens' as *;
+@use 'typography' as *;
 
-@font-face {
-  font-family: 'ChicagoFLF';
-  src: url('../assets/ChicagoFLF.ttf') format('truetype');
-  font-weight: normal;
-  font-style: normal;
-  font-display: swap;
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
 }
 
 body {
-  font-family: $font-body;
-  background: $bg-mac;
-  color: $black;
-  font-size: 16px;
-  line-height: 1.7;
-  min-height: 100vh;
+  font-family: $font-sans;
+  font-size: $text-size;
+  line-height: 1.5;
+  color: $ink;
+  background: $paper;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+p,
+figure {
   margin: 0;
 }
 
-h1, h2, h3, h4 {
-  font-family: $font-title;
-}
+h1 { @include h1; }
+h2 { @include h2; }
+h3 { @include h3; }
 
 a {
   color: inherit;
   text-decoration: none;
 }
 
-.desktop {
-  width: 100vw;
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px dashed $ink;
+  outline-offset: 3px;
+}
+
+// Une page = un écran : contenu qui s'étire, footer collé en bas
+.site {
   min-height: 100vh;
-  background-color: $bg-mac;
-  background-image: repeating-linear-gradient(
-    45deg,
-    rgba(0,0,0,0.08) 0px,
-    rgba(0,0,0,0.08) 1px,
-    transparent 1px,
-    transparent 8px
-  );
-  position: relative;
-  overflow-x: hidden;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+
+  &__main {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
 }
