@@ -1,26 +1,46 @@
 @use '../tokens' as *;
 
 .footer {
-  max-width: 900px;
-  margin: 0 auto;
-  padding: 1.5rem;
-  border-top: $border-light;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-size: 11px;
-  color: $gray-mid;
+  flex: none;
+  background: $footer-bg;
+  color: $footer-ink;
+
+  &__inner {
+    max-width: $max-width;
+    margin: 0 auto;
+    padding: 14px $gutter;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+    font-size: 14px;
+  }
+
+  &__name {
+    color: $footer-muted;
+  }
+
+  &__mail {
+    font-weight: 500;
+    padding-bottom: 2px;
+    border-bottom: 1.5px dashed $footer-ink;
+  }
 
   &__links {
     display: flex;
-    gap: 1.5rem;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
 
-    a {
-      color: $gray-mid;
-      text-decoration: none;
-      transition: color 0.1s;
+  @media (max-width: $bp-mobile) {
+    &__inner {
+      padding: 12px $gutter-mobile;
+    }
 
-      &:hover { color: $black; }
+    &__name {
+      display: none;
     }
   }
 }

@@ -1,0 +1,22 @@
+---
+import NavPill from '../molecules/NavPill.astro'
+
+// overlay : le header flotte au-dessus de la carte
+interface Props {
+  overlay?: boolean
+}
+
+const { overlay = false } = Astro.props
+const path = Astro.url.pathname.replace(/\/$/, '') || '/'
+
+const items = [
+  { href: '/', label: 'Projets', active: path === '/' || path.startsWith('/work') },
+  { href: '/parcours', label: 'Parcours', active: path.startsWith('/parcours') },
+  { href: '/oldies', label: 'Oldies', active: path.startsWith('/oldies') },
+]
+---
+
+<header class:list={['header', overlay && 'header--overlay']}>
+  <a href="/" class="header__name">Tanya Lathion</a>
+  <NavPill label="Navigation principale" items={items} />
+</header>
