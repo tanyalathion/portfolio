@@ -1,0 +1,26 @@
+@use '../tokens' as *;
+@use '../typography' as *;
+
+.chip {
+  @include label;
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 12px;
+  border: 1px solid transparent;
+  border-radius: $radius-ui;
+  background: rgba($surface, .92);
+  color: $ink;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background .3s, color .3s;
+
+  &:hover {
+    background: $surface;
+  }
+
+  &--active,
+  &--active:hover {
+    background: $ink;
+    color: $surface;
+  }
+}
