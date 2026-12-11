@@ -1,0 +1,18 @@
+---
+// Lien de la navigation principale, souligné en pointillé quand il est actif (le sentier)
+interface Props {
+  href: string
+  label: string
+  active?: boolean
+  lang?: string
+}
+
+const { href, label, active = false, lang } = Astro.props
+---
+
+<a
+  href={href}
+  class:list={['nav-link', active && 'nav-link--active']}
+  aria-current={active ? 'page' : undefined}
+  lang={lang}
+>{label}</a>

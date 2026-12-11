@@ -1,0 +1,18 @@
+---
+// Label de projet
+interface Props {
+  label: string
+  href?: string
+  active?: boolean
+  class?: string
+}
+
+const { label, href, active = false, class: className, ...rest } = Astro.props
+const classes = ['chip', active && 'chip--active', className]
+---
+
+{href ? (
+  <a href={href} class:list={classes} aria-current={active ? 'page' : undefined} {...rest}>{label}</a>
+) : (
+  <button type="button" class:list={classes} aria-pressed={active ? 'true' : 'false'} {...rest}>{label}</button>
+)}
