@@ -9,6 +9,7 @@
 // Molécules
 @use 'components/nav';
 @use 'components/case-nav';
+@use 'components/profile';
 
 // Organismes
 @use 'components/header';
@@ -18,3 +19,4 @@
 // Pages
 @use 'components/home';
 @use 'components/case';
+@use 'components/journey';

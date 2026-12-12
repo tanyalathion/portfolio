@@ -64,24 +64,24 @@ $footer-chip: #3A3934;
 // Typographie — famille
 $font-sans: 'Geist Variable', system-ui, -apple-system, sans-serif;
 
-// Typographie — titres (repris de la maquette B)
+// Typographie — titres
 $h1-size: 56px;
 $h1-size-case: 52px;
 $h1-size-mobile: 34px;
-$h1-weight: 600;
-$h1-leading: .98;
-$h1-tracking: -0.015em;
+$h1-weight: 500;
+$h1-leading: 1.04;
+$h1-tracking: -0.025em;
 
 $h2-size: 28px;
 $h2-weight: 500;
 $h2-leading: 1.2;
 $h2-tracking: -0.015em;
 
-$h3-size: 28px;
+$h3-size: 32px;
 $h3-size-mobile: 22px;
-$h3-weight: 600;
+$h3-weight: 500;
 $h3-leading: 1.1;
-$h3-tracking: -0.005em;
+$h3-tracking: -0.015em;
 
 // Typographie — texte
 $text-size: 16px;

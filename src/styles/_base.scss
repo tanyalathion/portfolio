@@ -47,6 +47,11 @@ button {
   color: inherit;
 }
 
+// L'attribut hidden gagne toujours, même sur un élément en display: flex
+[hidden] {
+  display: none !important;
+}
+
 :focus-visible {
   outline: 2px dashed $ink;
   outline-offset: 3px;

@@ -1,0 +1,180 @@
+@use '../tokens' as *;
+@use '../typography' as *;
+
+.profile {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  padding: 28px 32px;
+  background: $surface;
+  border-radius: $radius-card;
+
+  @media (max-width: $bp-mobile) {
+    padding: 20px;
+    border-radius: 16px;
+  }
+
+  // Onglets : gris par défaut, gris foncé au survol, noir quand actif
+  &__tabs {
+    display: flex;
+    align-items: baseline;
+    gap: 28px;
+    flex-wrap: wrap;
+  }
+
+  &__tab {
+    @include h3($h3-size);
+    min-height: 44px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: #8A8A80;
+    cursor: pointer;
+    transition: color .2s;
+
+    &:hover {
+      color: $ink-muted;
+    }
+
+    &[aria-pressed='true'] {
+      color: $ink;
+      cursor: default;
+    }
+  }
+
+  // Sur mobile, le graphique garde sa largeur et défile au doigt
+  &__scroll {
+    overflow-x: auto;
+  }
+
+  &__chart {
+    position: relative;
+    min-width: 1040px;
+    height: 210px;
+  }
+
+  &__curve,
+  &__points {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50px;
+    height: 160px;
+  }
+
+  &__curve {
+    width: 100%;
+  }
+
+  &__area {
+    fill: $map-meadow;
+  }
+
+  &__line {
+    fill: none;
+    stroke: $map-contour;
+    stroke-width: 3;
+    stroke-linejoin: round;
+  }
+
+  &__detail {
+    padding-top: 14px;
+    border-top: 1px solid $line;
+  }
+
+  &__item {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-size: 15px;
+  }
+
+  &__title {
+    font-weight: 500;
+  }
+
+  &__meta {
+    font-size: $label-size;
+    color: $ink-muted;
+  }
+
+  &__badge {
+    padding: 1px 10px;
+    border-radius: $radius-pill;
+    background: $map-meadow;
+    font-size: $label-size;
+  }
+}
+
+.profile-point {
+  position: absolute;
+  top: -46px;
+  min-width: 44px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+
+  &--left {
+    align-items: flex-start;
+    transform: translateX(-7px);
+  }
+
+  &--center {
+    align-items: center;
+    transform: translateX(-50%);
+  }
+
+  &--right {
+    align-items: flex-end;
+    transform: translateX(-100%);
+  }
+
+  &__label {
+    @include label;
+    padding: 7px 12px;
+    border-radius: $radius-ui;
+    background: $surface;
+    color: $ink;
+    white-space: nowrap;
+    box-shadow: 0 1px 0 rgba(0, 0, 0, .06), 0 4px 14px rgba(40, 60, 20, .14);
+    transition: background .2s, color .2s;
+  }
+
+  &__stem {
+    flex: 1 1 auto;
+    width: 0;
+    min-height: 8px;
+    border-left: 1.5px dashed $line-strong;
+  }
+
+  &--left &__stem { margin-left: 6px; }
+  &--right &__stem { margin-right: 6px; }
+
+  &__dot {
+    width: 13px;
+    height: 13px;
+    border: 2px solid $ink;
+    border-radius: 50%;
+    background: $surface;
+    transform: translateY(6px);
+  }
+
+  &.is-active &__label {
+    background: $ink;
+    color: $surface;
+  }
+
+  &.is-active &__stem {
+    border-left-color: $ink;
+  }
+
+  &.is-active &__dot {
+    background: $ink;
+  }
+}
