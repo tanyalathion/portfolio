@@ -1,0 +1,45 @@
+---
+import Base from '../layouts/Base.astro'
+import CampaignSlider from '../components/organisms/CampaignSlider.astro'
+import { getCollection } from 'astro:content'
+
+// Une entrée par agence, dans l'ordre défini par le champ order
+const agencies = (await getCollection('oldies'))
+  .sort((a, b) => a.data.order - b.data.order)
+  .map((entry) => ({ id: entry.id, name: entry.data.agency, campaigns: entry.data.campaigns }))
+---
+
+<Base title="Oldies — Tanya Lathion" headerOverlay>
+  <section class="oldies" data-oldies>
+    <img class="oldies__map" src="/map/dufour.svg" alt="" data-oldies-map />
+
+    {agencies.map((a) => <CampaignSlider id={a.id} agency={a.name} campaigns={a.campaigns} />)}
+
+    <div class="oldies__panel" aria-hidden="true"></div>
+
+    <div class="oldies__intro">
+      <h1>Oldies</h1>
+      <p>The advertising agency years, before the switch to product.</p>
+      <ul class="oldies__list">
+        {agencies.map((a) => (
+          <li>
+            <button
+              type="button"
+              class="oldies__agency"
+              aria-pressed="false"
+              data-agency={a.id}
+              disabled={a.campaigns.length === 0}
+            >
+              {a.name}
+            </button>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import { initOldiesPages } from '../scripts/oldies'
+  initOldiesPages()
+</script>

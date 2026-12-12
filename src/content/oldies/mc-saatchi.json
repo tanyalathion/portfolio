@@ -1,0 +1,14 @@
+{
+  "agency": "M&C Saatchi",
+  "order": 2,
+  "campaigns": [
+    { "brand": "Vins du Valais", "year": "2012", "src": "/images/oldies/vins-du-valais-1.jpg", "alt": "Vins du Valais campaign" },
+    { "brand": "Vins du Valais", "year": "2012", "src": "/images/oldies/vins-du-valais-2.jpg", "alt": "Vins du Valais campaign" },
+    { "brand": "Vins du Valais", "year": "2012", "src": "/images/oldies/vins-du-valais-3.jpg", "alt": "Vins du Valais campaign" },
+    { "brand": "Raiffeisen (pitch)", "year": "2012", "src": "/images/oldies/raiffeisen-1.jpg", "alt": "Raiffeisen pitch" },
+    { "brand": "Raiffeisen (pitch)", "year": "2012", "src": "/images/oldies/raiffeisen-2.jpg", "alt": "Raiffeisen pitch" },
+    { "brand": "Raiffeisen (pitch)", "year": "2012", "src": "/images/oldies/raiffeisen-3.jpg", "alt": "Raiffeisen pitch" },
+    { "brand": "Raiffeisen (pitch)", "year": "2012", "src": "/images/oldies/raiffeisen-4.jpg", "alt": "Raiffeisen pitch" },
+    { "brand": "Raiffeisen (pitch)", "year": "2012", "src": "/images/oldies/raiffeisen-5.jpg", "alt": "Raiffeisen pitch" }
+  ]
+}

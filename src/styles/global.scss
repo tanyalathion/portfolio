@@ -15,8 +15,10 @@
 @use 'components/header';
 @use 'components/footer';
 @use 'components/map';
+@use 'components/slider';
 
 // Pages
 @use 'components/home';
 @use 'components/case';
 @use 'components/journey';
+@use 'components/oldies';

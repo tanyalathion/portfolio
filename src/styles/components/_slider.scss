@@ -1,0 +1,102 @@
+@use '../tokens' as *;
+
+.slider {
+  position: absolute;
+  left: 58%;
+  right: $gutter;
+  top: 112px;
+  bottom: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+
+  &__track {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    border-radius: $radius-ui;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  &__slide {
+    flex: none;
+    height: 100%;
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    gap: 8px;
+    scroll-snap-align: start;
+
+    img {
+      height: 100%;
+      width: auto;
+      aspect-ratio: 210 / 297;
+      object-fit: cover;
+      border-radius: $radius-ui;
+      background: #E7E1CF;
+    }
+
+    figcaption {
+      font-size: $label-size;
+      color: $ink-muted;
+    }
+  }
+
+  &__nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    font-size: 14px;
+    font-weight: 500;
+    color: $ink-soft;
+  }
+
+  &__buttons {
+    display: flex;
+    border-radius: $radius-ui;
+    overflow: hidden;
+    box-shadow: $shadow-float;
+
+    button {
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 0;
+      background: $surface;
+      cursor: pointer;
+
+      &:hover {
+        background: $map-clearing;
+      }
+
+      & + button {
+        border-left: 1px solid $line;
+      }
+    }
+  }
+
+  // Sur mobile, le slider passe devant l'aplat, comme une carte posée dessus
+  @media (max-width: $bp-mobile) {
+    z-index: 1;
+    left: $gutter-mobile;
+    right: $gutter-mobile;
+    top: auto;
+    bottom: 16px;
+    height: 34%;
+    gap: 8px;
+
+    &__track {
+      gap: 8px;
+    }
+  }
+}
