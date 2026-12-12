@@ -1,21 +1,29 @@
 ---
 import Icon from './Icon.astro'
 
-// Bouton rond 44 px avec icone (loupe sur la carte, croix dans la sous-navigation)
+// Bouton rond 44 px. Avec idleIcon, il montre une icône au repos et une autre quand il est actif
+// (sur la carte : la croix de sommet au repos, la loupe quand le projet est actif)
 interface Props {
   icon: 'search' | 'close'
+  idleIcon?: 'search' | 'close'
   label: string
   href?: string
   active?: boolean
   class?: string
 }
 
-const { icon, label, href, active = false, class: className, ...rest } = Astro.props
-const classes = ['pin', active && 'pin--active', className]
+const { icon, idleIcon, label, href, active = false, class: className, ...rest } = Astro.props
+const classes = ['pin', active && 'pin--active', idleIcon && 'pin--swap', className]
 ---
 
 {href ? (
-  <a href={href} class:list={classes} aria-label={label} {...rest}><Icon name={icon} /></a>
+  <a href={href} class:list={classes} aria-label={label} {...rest}>
+    {idleIcon && <Icon name={idleIcon} class="pin__idle" />}
+    <Icon name={icon} class="pin__icon" />
+  </a>
 ) : (
-  <button type="button" class:list={classes} aria-label={label} {...rest}><Icon name={icon} /></button>
+  <button type="button" class:list={classes} aria-label={label} {...rest}>
+    {idleIcon && <Icon name={idleIcon} class="pin__idle" />}
+    <Icon name={icon} class="pin__icon" />
+  </button>
 )}

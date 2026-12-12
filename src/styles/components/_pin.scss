@@ -23,4 +23,22 @@
     background: $surface;
     box-shadow: $shadow-pin;
   }
+
+  // Deux icônes superposées au même endroit
+  &--swap {
+    display: grid;
+    place-items: center;
+
+    .icon {
+      grid-area: 1 / 1;
+      transition: opacity .25s, transform .35s $ease-in-out;
+    }
+  }
+}
+
+// Au repos on voit l'icône de repos (la croix), active on voit l'icône principale (la loupe)
+.pin--swap:not(.pin--active) .pin__icon,
+.pin--swap.pin--active .pin__idle {
+  opacity: 0;
+  transform: rotate(90deg) scale(.6);
 }

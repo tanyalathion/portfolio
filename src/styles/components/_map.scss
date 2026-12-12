@@ -24,7 +24,7 @@ $panel-outside-mobile: polygon(0 40%, 100% 30%, 100% 100%, 0 100%);
     top: 0;
     left: 0;
     width: 2400px;
-    height: 1200px;
+    height: 2000px;
     transform-origin: 0 0;
     will-change: transform;
     transition: transform .5s $ease-out;
@@ -98,6 +98,12 @@ $panel-outside-mobile: polygon(0 40%, 100% 30%, 100% 100%, 0 100%);
       clip-path: $panel-mobile;
     }
 
+    &__controls {
+      top: auto;
+      bottom: 20px;
+      transform: none;
+    }
+
     &__markers {
       clip-path: $panel-outside-mobile;
     }
@@ -113,4 +119,12 @@ $panel-outside-mobile: polygon(0 40%, 100% 30%, 100% 100%, 0 100%);
   gap: 6px;
   pointer-events: auto;
   transition: transform .5s $ease-out;
+}
+
+// Sur mobile, les étiquettes se chevauchent au dézoom : seule celle du projet actif reste.
+// La croix d'un projet suffit à le rendre actif.
+@media (max-width: $bp-mobile) {
+  .marker:not(.is-active) .chip {
+    display: none;
+  }
 }

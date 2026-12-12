@@ -6,11 +6,11 @@
   width: 100%;
   max-width: $max-width;
   margin: 0 auto;
-  padding: 16px $gutter 40px;
+  padding: 48px $gutter 72px;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 28px;
+  gap: 72px;
 
   &__head {
     display: flex;
@@ -32,7 +32,7 @@
 
   @media (max-width: $bp-mobile) {
     justify-content: flex-start;
-    padding: 8px $gutter-mobile 32px;
-    gap: 20px;
+    padding: 16px $gutter-mobile 56px;
+    gap: 40px;
   }
 }

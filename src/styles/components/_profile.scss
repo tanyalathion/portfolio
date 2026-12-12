@@ -2,25 +2,26 @@
 @use '../typography' as *;
 
 .profile {
+  // Sans cadre : le profil est posé directement sur la page
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 40px;
   min-width: 0;
-  padding: 28px 32px;
-  background: $surface;
-  border-radius: $radius-card;
 
   @media (max-width: $bp-mobile) {
-    padding: 20px;
-    border-radius: 16px;
+    gap: 28px;
   }
 
   // Onglets : gris par défaut, gris foncé au survol, noir quand actif
   &__tabs {
     display: flex;
     align-items: baseline;
-    gap: 28px;
+    gap: 40px;
     flex-wrap: wrap;
+
+    @media (max-width: $bp-mobile) {
+      gap: 24px;
+    }
   }
 
   &__tab {
@@ -46,12 +47,19 @@
   // Sur mobile, le graphique garde sa largeur et défile au doigt
   &__scroll {
     overflow-x: auto;
+
+    // Sur mobile, le graphique déborde jusqu'aux bords de l'écran
+    @media (max-width: $bp-mobile) {
+      margin: 0 (-$gutter-mobile);
+      padding: 0 $gutter-mobile;
+    }
   }
 
   &__chart {
     position: relative;
     min-width: 1040px;
-    height: 210px;
+    height: 260px;
+    margin-bottom: 32px;
   }
 
   &__curve,
@@ -59,8 +67,8 @@
     position: absolute;
     left: 0;
     right: 0;
-    top: 50px;
-    height: 160px;
+    top: 60px;
+    height: 200px;
   }
 
   &__curve {
@@ -78,25 +86,31 @@
     stroke-linejoin: round;
   }
 
+  // Ligne de détail : le titre en grand, les infos en dessous
   &__detail {
-    padding-top: 14px;
-    border-top: 1px solid $line;
+    min-height: 64px;
   }
 
   &__item {
     display: flex;
-    align-items: baseline;
-    gap: 12px;
-    flex-wrap: wrap;
-    font-size: 15px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
   }
 
   &__title {
+    font-size: 22px;
+    line-height: 1.3;
     font-weight: 500;
+    letter-spacing: -0.01em;
+
+    @media (max-width: $bp-mobile) {
+      font-size: 19px;
+    }
   }
 
   &__meta {
-    font-size: $label-size;
+    font-size: 15px;
     color: $ink-muted;
   }
 

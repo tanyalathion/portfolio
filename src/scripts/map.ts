@@ -1,7 +1,10 @@
 // Carte déplaçable : glisser, zoomer (molette ou boutons), recentrer, choisir un projet
 
+// Le terrain fait 2400 × 2000. Les coordonnées des projets (frontmatter) partent
+// de la bande centrale : on les décale de TOP pour les placer sur le terrain complet.
 const W = 2400
-const H = 1200
+const H = 2000
+const TOP = 400
 const Z_MAX = 2.2
 const MOBILE = 900
 
@@ -16,7 +19,7 @@ function initMap(root: HTMLElement) {
   const markers = Array.from(root.querySelectorAll<HTMLElement>('[data-marker]')).map((el) => ({
     el,
     x: Number(el.dataset.x),
-    y: Number(el.dataset.y),
+    y: Number(el.dataset.y) + TOP,
   }))
 
   let w = 0
@@ -51,12 +54,11 @@ function initMap(root: HTMLElement) {
     const maxX = Math.max(...xs)
     const minY = Math.min(...ys)
     const maxY = Math.max(...ys)
-    // Sur mobile, l'écran est trop étroit pour tout montrer : on centre le projet actif
+    // Sur mobile : dézoom jusqu'à voir tous les projets, centrés sous l'aplat
     if (mobile) {
-      const active = markers.find((m) => m.el.querySelector('.chip--active')) ?? markers[0]
-      z = 0.8
-      tx = w * 0.3 - active.x * z
-      ty = h * 0.6 - active.y * z
+      z = Math.min(1.1, (w - 40) / (maxX - minX + 260))
+      tx = 20 + (w - 40 - (maxX - minX + 200) * z) / 2 - minX * z
+      ty = h * 0.68 - ((minY + maxY) / 2) * z
       return
     }
     const rx = w * 0.4
@@ -129,16 +131,33 @@ function initMap(root: HTMLElement) {
   root.querySelector('[data-zoom-out]')?.addEventListener('click', () => zoomAt(1 / 1.35, centerX(), h / 2))
   root.querySelector('[data-reset]')?.addEventListener('click', () => measure(true))
 
-  // Étiquette : rend le projet actif (la loupe, elle, ouvre l'étude)
+  // Un seul projet actif : sa croix devient une loupe, qui ouvre l'étude
+  function select(target: (typeof markers)[number]) {
+    for (const m of markers) {
+      const on = m === target
+      m.el.classList.toggle('is-active', on)
+      const pin = m.el.querySelector('.pin')
+      pin?.classList.toggle('pin--active', on)
+      pin?.setAttribute('aria-label', on ? `Open the case study: ${m.el.dataset.title}` : `Show ${m.el.dataset.title}`)
+      const chip = m.el.querySelector('.chip')
+      chip?.classList.toggle('chip--active', on)
+      chip?.setAttribute('aria-pressed', String(on))
+    }
+    // Sur mobile, la carte glisse pour laisser la place à l'étiquette du projet choisi
+    if (w <= MOBILE) {
+      tx = w * 0.2 - target.x * z
+      clamp()
+      render()
+    }
+  }
+
   for (const m of markers) {
-    m.el.querySelector('[data-select]')?.addEventListener('click', () => {
-      for (const other of markers) {
-        const on = other === m
-        other.el.querySelector('.pin')?.classList.toggle('pin--active', on)
-        const chip = other.el.querySelector('.chip')
-        chip?.classList.toggle('chip--active', on)
-        chip?.setAttribute('aria-pressed', String(on))
-      }
+    m.el.querySelector('[data-select]')?.addEventListener('click', () => select(m))
+    // Tant que le projet n'est pas actif, la croix le sélectionne au lieu d'ouvrir l'étude
+    m.el.querySelector('.pin')?.addEventListener('click', (e) => {
+      if (m.el.classList.contains('is-active')) return
+      e.preventDefault()
+      select(m)
     })
   }
 

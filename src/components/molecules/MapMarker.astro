@@ -2,7 +2,8 @@
 import PinButton from '../atoms/PinButton.astro'
 import Chip from '../atoms/Chip.astro'
 
-// Un projet sur la carte : la loupe ouvre l'étude, l'étiquette rend le projet actif
+// Un projet sur la carte : au repos une croix de sommet ; actif, une loupe qui ouvre l'étude.
+// L'étiquette rend le projet actif.
 interface Props {
   slug: string
   title: string
@@ -14,11 +15,12 @@ interface Props {
 const { slug, title, x, y, active = false } = Astro.props
 ---
 
-<div class="marker" data-marker data-x={x} data-y={y}>
+<div class:list={['marker', active && 'is-active']} data-marker data-x={x} data-y={y} data-title={title}>
   <PinButton
     icon="search"
+    idleIcon="close"
     href={`/work/${slug}`}
-    label={`Open the case study: ${title}`}
+    label={active ? `Open the case study: ${title}` : `Show ${title}`}
     active={active}
     style={`view-transition-name: pin-${slug}`}
   />

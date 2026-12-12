@@ -19,7 +19,6 @@ const tabs: { id: string; label: string; points: JourneyPoint[] }[] = [
   </div>
 
   {tabs.map((tab, i) => {
-    const last = tab.points.length - 1
     return (
       <div class="profile__panel" data-panel={tab.id} hidden={i !== 0}>
         <div class="profile__scroll">
@@ -29,14 +28,14 @@ const tabs: { id: string; label: string; points: JourneyPoint[] }[] = [
               <path d={profileLine} class="profile__line" vector-effect="non-scaling-stroke" />
             </svg>
             <div class="profile__points">
-              {tab.points.map((point, p) => <ProfilePoint point={point} index={p} active={p === last} />)}
+              {tab.points.map((point, p) => <ProfilePoint point={point} index={p} active={p === 0} />)}
             </div>
           </div>
         </div>
 
         <div class="profile__detail" aria-live="polite">
           {tab.points.map((point, p) => (
-            <p class="profile__item" data-detail={p} hidden={p !== last}>
+            <p class="profile__item" data-detail={p} hidden={p !== 0}>
               <span class="profile__title">{point.title}</span>
               <span class="profile__meta">{point.meta}</span>
               {point.badge && <span class="profile__badge">{point.badge}</span>}
