@@ -160,11 +160,13 @@
     transition: background .2s, color .2s;
   }
 
+  // Tige pointillée dessinée en dégradé : plus fiable qu'une bordure sur Safari iOS
   &__stem {
     flex: 1 1 auto;
-    width: 0;
+    width: 1.5px;
     min-height: 8px;
-    border-left: 1.5px dashed $line-strong;
+    color: $line-strong;
+    background: repeating-linear-gradient(to bottom, currentColor 0 4px, transparent 4px 8px);
   }
 
   &--left &__stem { margin-left: 6px; }
@@ -185,7 +187,7 @@
   }
 
   &.is-active &__stem {
-    border-left-color: $ink;
+    color: $ink;
   }
 
   &.is-active &__dot {
