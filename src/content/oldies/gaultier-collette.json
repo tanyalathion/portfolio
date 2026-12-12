@@ -1,0 +1,14 @@
+{
+  "agency": "Gaultier Collette",
+  "order": 1,
+  "campaigns": [
+    { "brand": "Aubert", "year": "2012", "src": "/images/oldies/aubert-1.jpg", "alt": "Aubert campaign" },
+    { "brand": "Aubert", "year": "2012", "src": "/images/oldies/aubert-2.jpg", "alt": "Aubert campaign" },
+    { "brand": "Tangara", "year": "2013", "src": "/images/oldies/tangara.jpg", "alt": "Tangara campaign" },
+    { "brand": "Devred", "year": "2013", "src": "/images/oldies/devred-1.jpg", "alt": "Devred campaign" },
+    { "brand": "Devred", "year": "2013", "src": "/images/oldies/devred-2.jpg", "alt": "Devred campaign" },
+    { "brand": "État de Genève", "year": "2013", "src": "/images/oldies/etat-geneve-1.jpg", "alt": "État de Genève campaign" },
+    { "brand": "État de Genève", "year": "2013", "src": "/images/oldies/etat-geneve-2.jpg", "alt": "État de Genève campaign" },
+    { "brand": "État de Genève", "year": "2013", "src": "/images/oldies/etat-geneve-3.jpg", "alt": "État de Genève campaign" }
+  ]
+}

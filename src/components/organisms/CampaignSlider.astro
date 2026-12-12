@@ -1,0 +1,44 @@
+---
+// Slider des campagnes d'une agence : défilement au doigt, flèches et compteur
+interface Campaign {
+  brand: string
+  year: string
+  src: string
+  alt: string
+}
+
+interface Props {
+  id: string
+  agency: string
+  campaigns: Campaign[]
+}
+
+const { id, agency, campaigns } = Astro.props
+---
+
+<div
+  class="slider"
+  role="region"
+  aria-roledescription="carousel"
+  aria-label={`${agency} campaigns`}
+  data-slider
+  data-agency-panel={id}
+  hidden
+>
+  <div class="slider__track" data-track>
+    {campaigns.map((c) => (
+      <figure class="slider__slide">
+        <img src={c.src} alt={c.alt} loading="lazy" />
+        <figcaption>{c.brand} · {c.year}</figcaption>
+      </figure>
+    ))}
+  </div>
+
+  <div class="slider__nav">
+    <span data-count>1 / {campaigns.length}</span>
+    <div class="slider__buttons">
+      <button type="button" data-prev aria-label="Previous campaign">←</button>
+      <button type="button" data-next aria-label="Next campaign">→</button>
+    </div>
+  </div>
+</div>

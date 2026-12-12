@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro'
+import Chip from '../components/atoms/Chip.astro'
+import PinButton from '../components/atoms/PinButton.astro'
+import NavPill from '../components/molecules/NavPill.astro'
+---
+
+<Base title="Test">
+  <div style="padding: 48px; display: flex; flex-direction: column; gap: 24px; align-items: flex-start; background: #C9E3B4">
+    <h1>Titre 1</h1>
+    <h2>Titre 2</h2>
+    <h3>Titre 3</h3>
+    <NavPill label="Navigation" items={[
+      { href: '/', label: 'Projets', active: true },
+      { href: '/parcours', label: 'Parcours' },
+      { href: '/oldies', label: 'Oldies' },
+    ]} />
+    <NavPill tone="dark" label="Langue" items={[
+      { href: '#', label: 'FR', lang: 'fr', active: true },
+      { href: '#', label: 'EN', lang: 'en' },
+    ]} />
+    <div style="display: flex; gap: 8px; align-items: center">
+      <PinButton icon="search" label="Ouvrir l'étude" />
+      <Chip label="ORCID API Integration" active />
+      <Chip label="Resorts Booking Funnel" />
+    </div>
+    <PinButton icon="close" label="Fermer" active />
+  </div>
+</Base>

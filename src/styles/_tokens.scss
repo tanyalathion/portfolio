@@ -1,33 +1,74 @@
-// Couleurs
-$accent: #f1a900;
-$black: #1a1a1a;
-$white: #ffffff;
-$bg-mac: #FAFAF5;
-$bg-alt: #F7F8FA;
-$gray-mid: #414142;
-$gray-light: #d2d2d7;
-$green-bg: #E4EBB1;
-$green: #8BB31D;
-$cyan-bg: #EFF8F7;
-$cyan: #52CCC2;
-$pink-bg: #FDF1F7;
-$pink: #F193BD;
+// Couleurs — papier et encre
+$paper: #F7F7F2;
+$surface: #FFFFFF;
+$ink: #111111;
+$ink-soft: #3A3A36;
+$ink-muted: #55554F;
+$ink-faint: #6B6B63;
+$line: #E4E4DC;
+$line-strong: #B5B5AA;
 
-// Typographie
-$font-title: 'ChicagoFLF', sans-serif;
-$font-body: system-ui, -apple-system, sans-serif;
+// Couleurs — carte swisstopo
+$map-meadow: #C9E3B4;
+$map-meadow-light: #DAEBCB;
+$map-clearing: #EEF1E6;
+$map-rock: #D8D9D0;
+$map-contour: #9B7B32;
+$map-water: #3B82C4;
+$map-forest: #5E9142;
+
+// Couleurs — footer
+$footer-bg: #2B2A26;
+$footer-ink: #EDEBE3;
+$footer-muted: #A9A598;
+$footer-chip: #3A3934;
+
+// Typographie — famille
+$font-sans: 'Geist Variable', system-ui, -apple-system, sans-serif;
+
+// Typographie — titres
+$h1-size: 56px;
+$h1-size-case: 52px;
+$h1-size-mobile: 34px;
+$h1-weight: 500;
+$h1-leading: 1.04;
+$h1-tracking: -0.025em;
+
+$h2-size: 28px;
+$h2-weight: 500;
+$h2-leading: 1.2;
+$h2-tracking: -0.015em;
+
+$h3-size: 32px;
+$h3-size-mobile: 22px;
+$h3-weight: 500;
+$h3-leading: 1.1;
+$h3-tracking: -0.015em;
+
+// Typographie — texte
+$text-size: 16px;
+$text-lead: 17px;
+$text-read: 20px;
+$text-read-mobile: 18px;
+$text-read-leading: 1.7;
+$label-size: 13px;
+$label-weight: 500;
+
+// Formes
+$radius-ui: 6px;
+$radius-card: 24px;
+$radius-pill: 999px;
 
 // Ombres
-$shadow: 3px 3px 0px $black;
-$shadow-sm: 2px 2px 0px $black;
-$shadow-accent: 3px 3px 0px $accent;
+$shadow-float: 0 1px 0 rgba(0, 0, 0, .06), 0 8px 24px rgba(40, 60, 20, .12);
+$shadow-pin: 0 6px 18px rgba(40, 60, 20, .25);
 
-// Bordures
-$border: 1px solid $black;
-$border-medium: 1px solid $gray-mid;
-$border-light: 1px solid $gray-light;
-$border-accent: 1px solid $accent;
+// Mouvement
+$ease-out: cubic-bezier(.2, .8, .2, 1);
+$ease-in-out: cubic-bezier(.65, 0, .35, 1);
 
-// Border radius
-$radius: 8px;
-$radius-lg: 10px;
+// Mise en page
+$max-width: 1280px;
+$gutter: 48px;
+$gutter-mobile: 20px;
+$bp-mobile: 900px;

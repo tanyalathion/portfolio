@@ -1,39 +1,36 @@
 ---
+import '@fontsource-variable/geist'
 import '../styles/global.scss'
-import MenuBar from '../components/organisms/MenuBar.astro'
+import Header from '../components/organisms/Header.astro'
+import Footer from '../components/organisms/Footer.astro'
 
 interface Props {
   title?: string
+  description?: string
+  headerOverlay?: boolean
 }
 
-const { title = 'Tanya Lathion' } = Astro.props
+const {
+  title = 'Tanya Lathion',
+  description = 'Product design, design systems et le chemin entre les deux.',
+  headerOverlay = false,
+} = Astro.props
 ---
 
-<html lang="fr">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
     <title>{title}</title>
     <link rel="icon" type="image/svg+xml" href="/favicon-tl.svg" />
   </head>
-  <body id="app-body">
-  <MenuBar />
-  <div class="desktop">
-    <slot />
-  </div>
-  <slot name="mobile" />
-</body>
+  <body class="site">
+    {!headerOverlay && <Header />}
+    <main class="site__main">
+      {headerOverlay && <Header overlay />}
+      <slot />
+    </main>
+    <Footer />
+  </body>
 </html>
-
-<script>
-  function checkDevice() {
-    if (window.innerWidth < 768) {
-      document.getElementById('app-body')?.classList.add('is-mobile')
-    } else {
-      document.getElementById('app-body')?.classList.remove('is-mobile')
-    }
-  }
-  checkDevice()
-  window.addEventListener('resize', checkDevice)
-</script>
-

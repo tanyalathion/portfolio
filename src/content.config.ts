@@ -14,20 +14,23 @@ const work = defineCollection({
     challenge: z.string(),
     results: z.string().optional(),
     hero: z.string().optional(),
+    order: z.number().optional(),
+    map: z.object({ x: z.number(), y: z.number() }).optional(),
   })
 })
 
 const oldies = defineCollection({
   loader: glob({ pattern: '**/*.json', base: './src/content/oldies' }),
   schema: z.object({
-    brand: z.string(),
-    year: z.string(),
+    agency: z.string(),
     order: z.number(),
-    images: z.array(z.object({
+    campaigns: z.array(z.object({
+      brand: z.string(),
+      year: z.string(),
       src: z.string(),
       alt: z.string(),
-    }))
-  })
+    })),
+  }),
 })
 
 export const collections = { work, oldies }

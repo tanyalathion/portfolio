@@ -1,0 +1,40 @@
+@use 'tokens' as *;
+
+// Mixins de titres : graisse + interlettrage + interlignage.
+// La taille se passe en paramètre quand une page en a besoin d'une autre.
+// Ex: @include h1($h1-size-case) ou @include h3
+
+@mixin h1($size: $h1-size) {
+  font-size: $size;
+  font-weight: $h1-weight;
+  line-height: $h1-leading;
+  letter-spacing: $h1-tracking;
+
+  @media (max-width: $bp-mobile) {
+    font-size: $h1-size-mobile;
+  }
+}
+
+@mixin h2($size: $h2-size) {
+  font-size: $size;
+  font-weight: $h2-weight;
+  line-height: $h2-leading;
+  letter-spacing: $h2-tracking;
+}
+
+@mixin h3($size: $h3-size) {
+  font-size: $size;
+  font-weight: $h3-weight;
+  line-height: $h3-leading;
+  letter-spacing: $h3-tracking;
+
+  @media (max-width: $bp-mobile) {
+    font-size: $h3-size-mobile;
+  }
+}
+
+@mixin label {
+  font-size: $label-size;
+  font-weight: $label-weight;
+  line-height: 1.2;
+}

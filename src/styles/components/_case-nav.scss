@@ -1,0 +1,27 @@
+@use '../tokens' as *;
+
+.case-bar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: $paper;
+  border-bottom: 1px solid $line;
+}
+
+.case-nav {
+  padding: 10px $gutter 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+
+  // Les étiquettes non actives ont un léger contour sur le papier clair
+  .chip:not(.chip--active) {
+    border-color: $line;
+  }
+
+  @media (max-width: $bp-mobile) {
+    padding: 8px $gutter-mobile 12px;
+  }
+}

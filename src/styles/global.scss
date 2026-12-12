@@ -1,18 +1,24 @@
 @use 'tokens';
 @use 'base';
-@use 'components/tag';
-@use 'components/badge';
-@use 'components/button';
-@use 'components/case-item';
-@use 'components/blog-row';
-@use 'components/menubar';
-@use 'components/window';
-@use 'components/overlay';
-@use 'components/desktop-icon';
-@use 'components/hero';
+@use 'transitions';
+
+// Atomes
+@use 'components/chip';
+@use 'components/pin';
+
+// Molécules
+@use 'components/nav';
+@use 'components/case-nav';
+@use 'components/profile';
+
+// Organismes
+@use 'components/header';
 @use 'components/footer';
-@use 'components/desktop';
-@use 'components/main';
-@use 'components/case-page';
-@use 'components/pages';
-@use 'components/mobile'
+@use 'components/map';
+@use 'components/slider';
+
+// Pages
+@use 'components/home';
+@use 'components/case';
+@use 'components/journey';
+@use 'components/oldies';

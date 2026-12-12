@@ -1,0 +1,59 @@
+@use 'tokens' as *;
+
+// Transitions entre pages natives du navigateur (sans JavaScript).
+// Les éléments qui portent le même view-transition-name sur deux pages
+// glissent de l'un à l'autre : la loupe devient la croix, les étiquettes s'alignent.
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-group(*) {
+  animation-duration: .6s;
+  animation-timing-function: $ease-in-out;
+}
+
+// Loupe ↔ croix : l'ancienne icône tourne et disparaît, la nouvelle arrive en tournant
+.pin {
+  view-transition-class: pin;
+}
+
+::view-transition-old(*.pin) {
+  animation: pin-out .35s $ease-in-out both;
+}
+
+::view-transition-new(*.pin) {
+  animation: pin-in .45s .15s $ease-in-out both;
+}
+
+// La page d'étude monte en fondu par-dessus la carte
+::view-transition-new(case-body) {
+  animation: rise .5s .15s $ease-out both;
+}
+
+::view-transition-old(case-body) {
+  animation: fade-out .25s ease both;
+}
+
+@keyframes pin-out {
+  to { opacity: 0; transform: rotate(90deg) scale(.6); }
+}
+
+@keyframes pin-in {
+  from { opacity: 0; transform: rotate(-90deg) scale(.6); }
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(24px); }
+}
+
+@keyframes fade-out {
+  to { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

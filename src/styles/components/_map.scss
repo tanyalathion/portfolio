@@ -1,0 +1,116 @@
+@use '../tokens' as *;
+
+$panel: polygon(0 0, 56% 0, 30% 100%, 0 100%);
+$panel-outside: polygon(56% 0, 100% 0, 100% 100%, 30% 100%);
+$panel-mobile: polygon(0 0, 100% 0, 100% 30%, 0 40%);
+$panel-outside-mobile: polygon(0 40%, 100% 30%, 100% 100%, 0 100%);
+
+.map {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 560px;
+  overflow: hidden;
+  background: $map-meadow;
+  touch-action: none;
+  user-select: none;
+  cursor: grab;
+
+  &.is-dragging {
+    cursor: grabbing;
+  }
+
+  &__world {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 2400px;
+    height: 1200px;
+    transform-origin: 0 0;
+    will-change: transform;
+    transition: transform .5s $ease-out;
+
+    img {
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+  }
+
+  // Aplat clair : la carte passe dessous
+  &__panel {
+    position: absolute;
+    inset: 0;
+    background: $paper;
+    clip-path: $panel;
+    pointer-events: none;
+  }
+
+  // Les repères sont coupés le long de la même diagonale que l'aplat
+  &__markers {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    clip-path: $panel-outside;
+    pointer-events: none;
+  }
+
+  &__controls {
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    border-radius: $radius-ui;
+    overflow: hidden;
+    box-shadow: $shadow-float;
+
+    button {
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      border: 0;
+      background: $surface;
+      color: $ink;
+      cursor: pointer;
+
+      & + button {
+        border-top: 1px solid $line;
+      }
+
+      &:hover {
+        background: $map-clearing;
+      }
+    }
+  }
+
+  &.is-dragging &__world,
+  &.is-dragging .marker {
+    transition: none;
+  }
+
+  @media (max-width: $bp-mobile) {
+    &__panel {
+      clip-path: $panel-mobile;
+    }
+
+    &__markers {
+      clip-path: $panel-outside-mobile;
+    }
+  }
+}
+
+.marker {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  pointer-events: auto;
+  transition: transform .5s $ease-out;
+}

@@ -1,0 +1,54 @@
+---
+import ProfilePoint from '../molecules/ProfilePoint.astro'
+import { education, experience, profileArea, profileLine, type JourneyPoint } from '../../data/journey'
+
+// Profil du parcours : deux onglets, une courbe, une ligne de détail pour l'étape choisie
+const tabs: { id: string; label: string; points: JourneyPoint[] }[] = [
+  { id: 'education', label: 'Education', points: education },
+  { id: 'experience', label: 'Experience', points: experience },
+]
+---
+
+<div class="profile" data-profile>
+  <div class="profile__tabs" role="group" aria-label="Show">
+    {tabs.map((tab, i) => (
+      <button type="button" class="profile__tab" aria-pressed={i === 0 ? 'true' : 'false'} data-tab={tab.id}>
+        {tab.label}
+      </button>
+    ))}
+  </div>
+
+  {tabs.map((tab, i) => {
+    const last = tab.points.length - 1
+    return (
+      <div class="profile__panel" data-panel={tab.id} hidden={i !== 0}>
+        <div class="profile__scroll">
+          <div class="profile__chart">
+            <svg class="profile__curve" viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true">
+              <path d={profileArea} class="profile__area" />
+              <path d={profileLine} class="profile__line" vector-effect="non-scaling-stroke" />
+            </svg>
+            <div class="profile__points">
+              {tab.points.map((point, p) => <ProfilePoint point={point} index={p} active={p === last} />)}
+            </div>
+          </div>
+        </div>
+
+        <div class="profile__detail" aria-live="polite">
+          {tab.points.map((point, p) => (
+            <p class="profile__item" data-detail={p} hidden={p !== last}>
+              <span class="profile__title">{point.title}</span>
+              <span class="profile__meta">{point.meta}</span>
+              {point.badge && <span class="profile__badge">{point.badge}</span>}
+            </p>
+          ))}
+        </div>
+      </div>
+    )
+  })}
+</div>
+
+<script>
+  import { initProfiles } from '../../scripts/profile'
+  initProfiles()
+</script>

@@ -8,6 +8,8 @@ stack: ["TYPO3", "ORCID API", "SCSS", "Figma"]
 tags: ["API Integration", "UI Design", "Database design"]
 challenge: "Automate the synchronization of researcher publications between ORCID and the institutional TYPO3 website, eliminating manual updates while enriching researcher profiles with Open Science metadata."
 results: "Full automation of publication sync. Researchers manage their profile from a single source of truth. Open Science badges deployed across all researcher profile pages."
+order: 1
+map: { x: 1080, y: 800 }
 ---
 ![Publications' index page screenshot](/images/work/orcidapi-mockup.png)
 _A new publications' index to showcase scientific excellence of the institution_

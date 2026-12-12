@@ -1,0 +1,43 @@
+---
+import MapMarker from '../molecules/MapMarker.astro'
+import Icon from '../atoms/Icon.astro'
+
+// Carte swisstopo déplaçable : terrain 2400 × 1200, aplat diagonal, projets et contrôles
+interface Item {
+  slug: string
+  title: string
+  x: number
+  y: number
+}
+
+interface Props {
+  items: Item[]
+}
+
+const { items } = Astro.props
+---
+
+<section class="map" data-map aria-label="Map of the case studies">
+  <div class="map__world" data-map-world>
+    <img src="/map/topo.svg" width="2400" height="1200" alt="" draggable="false" />
+  </div>
+
+  <div class="map__panel" aria-hidden="true"></div>
+
+  <div class="map__markers">
+    {items.map((item, i) => <MapMarker {...item} active={i === 0} />)}
+  </div>
+
+  <slot />
+
+  <div class="map__controls" role="group" aria-label="Map controls">
+    <button type="button" data-zoom-in aria-label="Zoom in"><Icon name="plus" size={16} /></button>
+    <button type="button" data-zoom-out aria-label="Zoom out"><Icon name="minus" size={16} /></button>
+    <button type="button" data-reset aria-label="Center on the case studies"><Icon name="locate" /></button>
+  </div>
+</section>
+
+<script>
+  import { initMaps } from '../../scripts/map'
+  initMaps()
+</script>

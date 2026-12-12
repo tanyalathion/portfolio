@@ -1,0 +1,51 @@
+---
+import PinButton from '../atoms/PinButton.astro'
+import Chip from '../atoms/Chip.astro'
+
+// Sous-navigation des études : la croix ramène à la carte, les étiquettes changent de projet.
+// Les view-transition-name sont les mêmes que sur la carte : le navigateur anime le passage.
+interface Item {
+  slug: string
+  title: string
+}
+
+interface Props {
+  current: string
+  items: Item[]
+}
+
+const { current, items } = Astro.props
+---
+
+<nav class="case-nav" aria-label="Case studies" data-case-nav data-current={current}>
+  <PinButton
+    icon="close"
+    href="/"
+    label="Close the case study"
+    active
+    style={`view-transition-name: pin-${current}`}
+  />
+  {items.map((item) => (
+    <Chip
+      label={item.title}
+      href={`/work/${item.slug}`}
+      active={item.slug === current}
+      data-slug={item.slug}
+      style={`view-transition-name: chip-${item.slug}`}
+    />
+  ))}
+</nav>
+
+<script is:inline>
+  // L'ordre reste celui du premier projet ouvert depuis la carte (?from=…), puis celui du sentier.
+  // Script inline : il s'exécute avant l'affichage, donc l'ordre ne saute pas à l'écran.
+  (function () {
+    var nav = document.currentScript.previousElementSibling
+    var from = new URLSearchParams(location.search).get('from') || nav.dataset.current
+    var first = nav.querySelector('[data-slug="' + from + '"]')
+    if (first) nav.insertBefore(first, nav.querySelector('[data-slug]'))
+    nav.querySelectorAll('[data-slug]').forEach(function (a) {
+      a.href = '/work/' + a.dataset.slug + '?from=' + from
+    })
+  })()
+</script>

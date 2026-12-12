@@ -1,0 +1,36 @@
+@use '../tokens' as *;
+
+.header {
+  width: 100%;
+  padding: 24px $gutter;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+
+  &__name {
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  // Au-dessus de la carte : le header laisse passer le glisser-déposer,
+  // seuls le nom et la navigation restent cliquables
+  &--overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 6;
+    pointer-events: none;
+
+    > * {
+      pointer-events: auto;
+    }
+  }
+
+  @media (max-width: $bp-mobile) {
+    padding: 16px $gutter-mobile;
+  }
+}

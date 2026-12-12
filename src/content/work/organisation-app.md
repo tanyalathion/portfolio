@@ -8,6 +8,8 @@ stack: ["Ruby on Rails", "Bootstrap", "Figma"]
 tags: ["Product Design", "Database design", "Full-stack development"]
 challenge: "Build a full app in two weeks with a squad of 4 junior developers, despite losing one third of the team at kickoff."
 results: "80% of testers expressed interest in downloading as a native app. 55% said they were ready to pay for the service."
+order: 4 
+map: { x: 1690, y: 470 }
 ---
 ## Context
 

@@ -1,0 +1,24 @@
+---
+// Une étape du profil : étiquette, tige pointillée et point posé sur la courbe
+import type { JourneyPoint } from '../../data/journey'
+
+interface Props {
+  point: JourneyPoint
+  index: number
+  active?: boolean
+}
+
+const { point, index, active = false } = Astro.props
+---
+
+<button
+  type="button"
+  class:list={['profile-point', `profile-point--${point.anchor}`, active && 'is-active']}
+  style={`left: ${point.x}%; height: calc(${point.y}% + 46px)`}
+  aria-pressed={active ? 'true' : 'false'}
+  data-point={index}
+>
+  <span class="profile-point__label">{point.label}</span>
+  <span class="profile-point__stem" aria-hidden="true"></span>
+  <span class="profile-point__dot" aria-hidden="true"></span>
+</button>

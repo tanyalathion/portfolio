@@ -1,0 +1,23 @@
+---
+import NavLink from '../atoms/NavLink.astro'
+
+// Pilule de navigation : claire dans le header, sombre pour FR / EN dans le footer
+interface Item {
+  href: string
+  label: string
+  active?: boolean
+  lang?: string
+}
+
+interface Props {
+  items: Item[]
+  label: string
+  tone?: 'light' | 'dark'
+}
+
+const { items, label, tone = 'light' } = Astro.props
+---
+
+<nav class:list={['nav-pill', `nav-pill--${tone}`]} aria-label={label}>
+  {items.map((item) => <NavLink {...item} />)}
+</nav>

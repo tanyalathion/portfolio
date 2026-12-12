@@ -8,6 +8,8 @@ stack: ["TYPO3", "Bootstrap", "SCSS", "Figma"]
 tags: ["UI Design", "Front-end development", "Accessibility"]
 challenge: "Redesign the UI in two weeks within a squad of 4 developers, CSS only — no layout or interaction modifications."
 results: "Bounce rate reduced by 5% immediately after go-live. Engagement up 20% year-on-year."
+order: 3 
+map: { x: 1510, y: 740 }
 ---
 
 ## Context

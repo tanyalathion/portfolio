@@ -1,0 +1,31 @@
+@use '../tokens' as *;
+
+// Texte d'accueil posé sur l'aplat clair
+.home-intro {
+  position: absolute;
+  top: 120px;
+  left: $gutter;
+  width: 440px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  pointer-events: none;
+
+  p {
+    max-width: 380px;
+    font-size: $text-lead;
+    line-height: 1.5;
+    color: $ink-soft;
+  }
+
+  @media (max-width: $bp-mobile) {
+    top: 88px;
+    left: $gutter-mobile;
+    right: $gutter-mobile;
+    width: auto;
+
+    p {
+      display: none;
+    }
+  }
+}

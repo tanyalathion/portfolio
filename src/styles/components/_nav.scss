@@ -1,0 +1,61 @@
+@use '../tokens' as *;
+
+.nav-pill {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  border-radius: $radius-ui;
+
+  &--light {
+    padding: 10px 20px;
+    background: $surface;
+    box-shadow: $shadow-float;
+  }
+
+  &--dark {
+    gap: 20px;
+    padding: 6px 16px;
+    background: $footer-chip;
+    box-shadow: 0 1px 0 rgba(255, 255, 255, .04), 0 8px 24px rgba(0, 0, 0, .25);
+  }
+
+  @media (max-width: $bp-mobile) {
+    &--light {
+      gap: 14px;
+      padding: 8px 12px;
+    }
+  }
+}
+
+.nav-link {
+  padding: 4px 0;
+  border-bottom: 2.5px dashed transparent;
+  font-size: 14px;
+  font-weight: 500;
+  transition: border-color .2s, color .2s;
+  
+    @media (max-width: $bp-mobile) {
+    font-size: 13px;
+  }
+
+  .nav-pill--light & {
+    color: $ink;
+
+    &--active {
+      border-bottom-color: $ink;
+    }
+  }
+
+  .nav-pill--dark & {
+    color: $footer-muted;
+
+    &:hover {
+      color: $footer-ink;
+    }
+
+    &--active {
+      color: $footer-ink;
+      border-bottom-color: $footer-ink;
+    }
+  }
+}

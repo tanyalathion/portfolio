@@ -1,0 +1,10 @@
+{
+  "agency": "Saatchi & Saatchi",
+  "order": 3,
+  "campaigns": [
+    { "brand": "Emirates", "year": "2011", "src": "/images/oldies/emirates-tram-1.jpg", "alt": "Emirates tram wrap" },
+    { "brand": "Emirates", "year": "2011", "src": "/images/oldies/emirates-tram-2.jpg", "alt": "Emirates tram wrap" },
+    { "brand": "Emirates", "year": "2011", "src": "/images/oldies/emirates-flyers-1.jpg", "alt": "Emirates flyer" },
+    { "brand": "Emirates", "year": "2011", "src": "/images/oldies/emirates-flyers-2.jpg", "alt": "Emirates flyer" }
+  ]
+}

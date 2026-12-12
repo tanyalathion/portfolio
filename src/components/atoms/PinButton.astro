@@ -1,0 +1,21 @@
+---
+import Icon from './Icon.astro'
+
+// Bouton rond 44 px avec icone (loupe sur la carte, croix dans la sous-navigation)
+interface Props {
+  icon: 'search' | 'close'
+  label: string
+  href?: string
+  active?: boolean
+  class?: string
+}
+
+const { icon, label, href, active = false, class: className, ...rest } = Astro.props
+const classes = ['pin', active && 'pin--active', className]
+---
+
+{href ? (
+  <a href={href} class:list={classes} aria-label={label} {...rest}><Icon name={icon} /></a>
+) : (
+  <button type="button" class:list={classes} aria-label={label} {...rest}><Icon name={icon} /></button>
+)}
