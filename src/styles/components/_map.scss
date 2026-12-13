@@ -98,10 +98,12 @@ $panel-outside-mobile: polygon(0 40%, 100% 30%, 100% 100%, 0 100%);
       clip-path: $panel-mobile;
     }
 
+    // Carte fixe sur mobile : pas de contrôles, le geste fait défiler la page normalement
+    touch-action: auto;
+    cursor: default;
+
     &__controls {
-      top: auto;
-      bottom: 20px;
-      transform: none;
+      display: none;
     }
 
     &__markers {
@@ -119,6 +121,11 @@ $panel-outside-mobile: polygon(0 40%, 100% 30%, 100% 100%, 0 100%);
   gap: 6px;
   pointer-events: auto;
   transition: transform .5s $ease-out;
+
+  // Étiquette à gauche de la loupe quand le repère est près du bord droit
+  &--flip {
+    flex-direction: row-reverse;
+  }
 }
 
 // Sur mobile, les étiquettes se chevauchent au dézoom : seule celle du projet actif reste.

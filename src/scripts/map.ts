@@ -37,11 +37,18 @@ function initMap(root: HTMLElement) {
     ty = Math.min(0, Math.max(h - H * z, ty))
   }
 
-  // Le terrain se transforme ; les repères suivent sans changer de taille
+  // Le terrain se transforme ; les repères suivent sans changer de taille.
+  // Un repère trop près du bord droit passe son étiquette à gauche de la loupe.
   function render() {
     world.style.transform = `translate(${tx}px, ${ty}px) scale(${z})`
     for (const m of markers) {
-      m.el.style.transform = `translate(${tx + m.x * z - 22}px, ${ty + m.y * z - 22}px)`
+      const x = tx + m.x * z
+      const y = ty + m.y * z - 22
+      m.el.classList.remove('marker--flip')
+      const flip = x - 22 + m.el.offsetWidth > w - 12
+      m.el.classList.toggle('marker--flip', flip)
+      const left = flip ? x + 22 - m.el.offsetWidth : x - 22
+      m.el.style.transform = `translate(${left}px, ${y}px)`
     }
   }
 
@@ -91,8 +98,11 @@ function initMap(root: HTMLElement) {
   // Glisser
   let drag: { x: number; y: number; tx: number; ty: number } | null = null
 
+  // Sur mobile, la carte est fixe : pas de glisser ni de zoom
+  const fixed = () => w <= MOBILE
+
   root.addEventListener('pointerdown', (e) => {
-    if (e.button !== 0) return
+    if (fixed() || e.button !== 0) return
     if ((e.target as HTMLElement).closest('a, button')) return
     drag = { x: e.clientX, y: e.clientY, tx, ty }
     root.setPointerCapture(e.pointerId)
@@ -118,6 +128,7 @@ function initMap(root: HTMLElement) {
   root.addEventListener(
     'wheel',
     (e) => {
+      if (fixed()) return
       e.preventDefault()
       const r = root.getBoundingClientRect()
       zoomAt(e.deltaY < 0 ? 1.12 : 1 / 1.12, e.clientX - r.left, e.clientY - r.top)
@@ -143,12 +154,8 @@ function initMap(root: HTMLElement) {
       chip?.classList.toggle('chip--active', on)
       chip?.setAttribute('aria-pressed', String(on))
     }
-    // Sur mobile, la carte glisse pour laisser la place à l'étiquette du projet choisi
-    if (w <= MOBILE) {
-      tx = w * 0.2 - target.x * z
-      clamp()
-      render()
-    }
+    // L'étiquette change de largeur : on replace les repères
+    render()
   }
 
   for (const m of markers) {
@@ -161,7 +168,8 @@ function initMap(root: HTMLElement) {
     })
   }
 
-  new ResizeObserver(() => measure(false)).observe(root)
+  // Sur mobile la carte reste cadrée sur les projets, même quand l'écran pivote
+  new ResizeObserver(() => measure(fixed())).observe(root)
   measure(true)
 }
 

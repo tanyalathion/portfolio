@@ -25,6 +25,13 @@
       padding: 8px 12px;
     }
   }
+
+  @media (max-width: $bp-small) {
+    &--light {
+      gap: 12px;
+      padding: 8px 10px;
+    }
+  }
 }
 
 .nav-link {
@@ -36,6 +43,10 @@
   
     @media (max-width: $bp-mobile) {
     font-size: 13px;
+  }
+
+  @media (max-width: $bp-small) {
+    font-size: 12px;
   }
 
   .nav-pill--light & {

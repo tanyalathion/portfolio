@@ -33,4 +33,13 @@
   @media (max-width: $bp-mobile) {
     padding: 16px $gutter-mobile;
   }
+  // Petits téléphones : tout tient sur une ligne
+  @media (max-width: $bp-small) {
+    gap: 8px;
+    padding: 16px;
+
+    &__name {
+      font-size: 14px;
+    }
+  }
 }
