@@ -5,8 +5,8 @@ category: "Information Architecture · UX Strategy"
 role: "Product Designer"
 responsibilities: ["UI Design", "Tree testing", "Trilingual writing guide"]
 context: "Online university institute preparing its accreditation"
-team: "Agency :ratio, heads of department"
-timeline: "2026"
+team: "Agency :ratio, heads of department, professors, 2 developers"
+timeline: "2026 · 6 months"
 keyResult: "Navigation validated by 100 visitors"
 stack: ["TYPO3"]
 tags: ["Information Architecture", "UX Research", "Content Strategy", "UI Design"]
@@ -35,34 +35,34 @@ A full redesign touches every department, so the first risk wasn't the navigatio
 
 The project followed three steps: align, structure, sustain.
 
-## 🤝 Align: build a shared vision of the stakes
+### 🤝 Align: build a shared vision of the stakes
 
-👉 **Workshops:** Two workshops with heads of different departments, facilitated by :ratio. Instead of collecting opinions in silos, they created a space for dialogue between teams that rarely sit at the same table.
+**Workshops:** Two workshops with heads of different departments, facilitated by :ratio. Instead of collecting opinions in silos, they created a space for dialogue between teams that rarely sit at the same table.
 
-👉 **Audiences and needs:** Each group made explicit what our target audiences expect, and named its own needs and wishes for the new site.
+**Audiences and needs:** Each group made explicit what our target audiences expect, and named its own needs and wishes for the new site.
 
-👉 **Outcome:** Every stakeholder left with the same reading of the stakes and a clear view of what a full redesign implies. A site built by everyone, for everyone.
+**Outcome:** Every stakeholder left with the same reading of the stakes and a clear view of what a full redesign implies. A site built by everyone, for everyone.
 
-## 🧭 Structure: make navigation intuitive for very different audiences
+### 🧭 Structure: make navigation intuitive for very different audiences
 
-👉 **Content audit:** We went through the entire existing content, assessed its gaps, and looked at how other universities and training institutions organize theirs.
+**Content audit:** We went through the entire existing content, assessed its gaps, and looked at how other universities and training institutions organize theirs.
 
-👉 **Architecture options:** Several architecture options were illustrated, each expressing a different philosophy of grouping content. They served as arguments to discuss the relevance of each grouping and sharpen our shared understanding of the content.
+**Architecture options:** Several architecture options were illustrated, each expressing a different philosophy of grouping content. They served as arguments to discuss the relevance of each grouping and sharpen our shared understanding of the content.
 
-👉 **Tree testing:** The option preferred internally was validated with **100 visitors**, asked where they would find **10 key pieces of content** in the new navigation.
+**Tree testing:** The option preferred internally was validated with **100 visitors**, asked where they would find **10 key pieces of content** in the new navigation.
 
-👉 **Labeling:** For two important sections, visitors were also invited to suggest labels. A way to make sure the site's vocabulary speaks to those who read it, not only to those who write it.
+**Labeling:** For two important sections, visitors were also invited to suggest labels. A way to make sure the site's vocabulary speaks to those who read it, not only to those who write it.
 
 <!-- ![Tree test results Nomen University](/images/work/nomen-ia-treetest.png)
 _Nomen University: Tree test results_ -->
 
-## ✍️ Sustain: useful, consistent and durable content in three languages
+### ✍️ Sustain: useful, consistent and durable content in three languages
 
-📖 **Web writing guide:** A complete reference for every Nomen University contributor: web vs. print writing, tone and clarity, typography, microcopy, media, SEO, creation and validation process.
+**Web writing guide:** A complete reference for every Nomen University contributor: web vs. print writing, tone and clarity, typography, microcopy, media, SEO, creation and validation process.
 
-🌍 **Multilingual:** The guide accounts for the specifics of a trilingual university institute (French, German, English) and the communication needs of each audience. Consistency doesn't mean uniformity.
+**Multilingual:** The guide accounts for the specifics of a trilingual university institute (French, German, English) and the communication needs of each audience. Consistency doesn't mean uniformity.
 
-## 🚀 Implementation: from strategy to migration
+## Implementation: from strategy to migration
 
 With this strategy in hand, the communication team started migrating content to the new structure.
 
@@ -73,7 +73,7 @@ _Nomen University: New site architecture_
 
 ---
 
-## 💡 Main learning
+## Main learning
 
 **Architecture is a political object before it is a navigation.** A site structured like an org chart is the symptom of an organization talking to itself. Moving to a visitor-centered structure means each department accepts losing "its" menu item.
 
@@ -102,7 +102,7 @@ Halvorson, K., & Rach, M. (2012). *Content Strategy for the Web* (2nd ed.). New 
 
 ---
 
-## 🙏 Credits
+## Credits
 
 UX strategy and information architecture: co-created by [:ratio](https://8ratio.ch), UX agency in Lausanne, and Tanya Lathion.
 Workshop facilitation, tree testing and web writing guide: [:ratio](https://8ratio.ch).

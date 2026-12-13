@@ -2,10 +2,10 @@
 title: "University UI Redesign"
 subtitle: "UI express redesign for an online university institute"
 category: "UI Design · Front-end"
-role: "UI Designer"
+role: "UI Design Engineer"
 responsibilities: ["CSS audit", "Figma component library", "SCSS redesign"]
 context: "University website moving to a new brand identity"
-team: "Squad of 4 developers"
+team: "Squad of 4 developers (incl. me)"
 timeline: "2024 · 2 weeks"
 keyResult: "+20% engagement over one year"
 stack: ["TYPO3", "Bootstrap", "SCSS", "Figma"]

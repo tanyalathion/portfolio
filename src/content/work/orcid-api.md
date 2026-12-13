@@ -5,9 +5,10 @@ category: "UX/UI Design · API"
 role: "Product Designer"
 responsibilities: ["Sync flow", "Database design", "Backlog"]
 context: "Online university institute, trilingual TYPO3 website"
+team: "1 researcher, 2 web developers, 1 software developer"
 timeline: "2025 · after a 6-month MVP"
 keyResult: "Publication sync 100% automated"
-stack: ["TYPO3", "ORCID API", "SCSS", "Figma"]
+stack: ["TYPO3", "API", "SCSS", "Figma"]
 tags: ["API Integration", "UI Design", "Database design"]
 challenge: "Automate the synchronization of researcher publications between ORCID and the institutional TYPO3 website, eliminating manual updates while enriching researcher profiles with Open Science metadata."
 results: "Full automation of publication sync. Researchers manage their profile from a single source of truth. Open Science badges deployed across all researcher profile pages."
@@ -42,14 +43,10 @@ _Design of the publications management user flow_
 
 A 6-month MVP to learn before building.
 Rather than starting from assumptions, a fully manual first version was deployed and left running for 6 months. This allowed us to observe real behaviours, collect organic feedback, and understand what researchers actually needed.
-
-💡 Researchers wanted to display precise metadata: peer-reviewed, preregistered, open data, open materials.
-
-💡 Entering the same data twice (ORCID + university website) was seen as an unacceptable waste of time.
-
-💡 The manual editing interface revealed significant friction around bibliographic data management.
-
-💡 User tests conducted with researchers on the sync interface before UI design work to catch frictions and observe user’s behavior.
+- Researchers wanted to display precise metadata: peer-reviewed, preregistered, open data, open materials.
+- Entering the same data twice (ORCID + university website) was seen as an unacceptable waste of time.
+- The manual editing interface revealed significant friction around bibliographic data management.
+- User tests conducted with researchers on the sync interface before UI design work to catch frictions and observe user’s behavior.
 
 ![Publications' edition component anatomy](/images/work/howto-orcidapi.png)
 _Anatomy of the publication's edit component_

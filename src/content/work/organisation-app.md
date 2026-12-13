@@ -5,7 +5,7 @@ category: "UX Design · Full-stack dev"
 role: "Product Design Engineer"
 responsibilities: ["UX Design", "Full-stack development", "UI Design"]
 context: "Mobile app to share chores between co-parents"
-team: "Squad of 4 junior developers"
+team: "Squad of 4 junior developers (incl. me)"
 timeline: "2024 · 9 months"
 keyResult: "55% of testers ready to pay"
 stack: ["Ruby on Rails", "Swift/SwiftUI", "Bootstrap", "Figma"]
@@ -33,6 +33,7 @@ Design Thinking for product ideation. Scrum for development. Atomic Design to al
 ## Process
 
 Epic/User Stories drove back-end developments. Atomic Design allowed alignment of front-end architecture and UI design. Prioritization based on user tests conducted on a functional prototype.
+
 ![Figma prototype The Favorite app](/images/work/favorite-prototype.png)
 _The Favorite app: Figma Prototype_
 
