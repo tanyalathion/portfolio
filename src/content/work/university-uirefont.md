@@ -2,8 +2,12 @@
 title: "University UI Redesign"
 subtitle: "UI express redesign for an online university institute"
 category: "UI Design · Front-end"
-year: "2025"
-roles: ["UI Designer", "Product Owner", "Front-end Developer"]
+role: "UI Designer"
+responsibilities: ["CSS audit", "Figma component library", "SCSS redesign"]
+context: "University website moving to a new brand identity"
+team: "Squad of 4 developers"
+timeline: "2024 · 2 weeks"
+keyResult: "+20% engagement over one year"
 stack: ["TYPO3", "Bootstrap", "SCSS", "Figma"]
 tags: ["UI Design", "Front-end development", "Accessibility"]
 challenge: "Redesign the UI in two weeks within a squad of 4 developers, CSS only — no layout or interaction modifications."

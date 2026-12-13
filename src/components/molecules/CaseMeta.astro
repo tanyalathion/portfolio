@@ -1,0 +1,56 @@
+---
+// Bloc d'infos d'une étude : rôle, contexte, équipe, période, résultat clé, outils.
+// Colonne collante à droite sur ordinateur, bloc sous le chapô sur mobile.
+interface Props {
+  role: string
+  responsibilities: string[]
+  context: string
+  team?: string
+  timeline?: string
+  keyResult: string
+  stack: string[]
+}
+
+const { role, responsibilities, context, team, timeline, keyResult, stack } = Astro.props
+---
+
+<dl class="case-meta">
+  <div class="case-meta__item case-meta__item--role">
+    <dt>Role</dt>
+    <dd>
+      <span class="case-meta__role">{role}</span>
+      <span class="case-meta__resp">{responsibilities.join(', ')}</span>
+    </dd>
+  </div>
+
+  <div class="case-meta__item case-meta__item--wide">
+    <dt>Context</dt>
+    <dd>{context}</dd>
+  </div>
+
+  {team && (
+    <div class="case-meta__item">
+      <dt>Team</dt>
+      <dd>{team}</dd>
+    </div>
+  )}
+
+  {timeline && (
+    <div class="case-meta__item">
+      <dt>Timeline</dt>
+      <dd>{timeline}</dd>
+    </div>
+  )}
+
+  <div class="case-meta__key">
+    <dt>Key result</dt>
+    <dd>{keyResult}</dd>
+  </div>
+
+  <div class="case-meta__tools">
+    <dt>Tools</dt>
+    <dd>
+      {stack.map((tool) => <span>{tool}</span>)}
+    </dd>
+  </div>
+</dl>

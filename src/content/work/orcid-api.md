@@ -2,8 +2,11 @@
 title: "ORCID API Integration"
 subtitle: "Automating researcher publication sync on an institutional website"
 category: "UX/UI Design · API"
-year: "2026"
-roles: ["Product Owner", "UX Designer", "UI Designer"]
+role: "Product Designer"
+responsibilities: ["Sync flow", "Database design", "Backlog"]
+context: "Online university institute, trilingual TYPO3 website"
+timeline: "2025 · after a 6-month MVP"
+keyResult: "Publication sync 100% automated"
 stack: ["TYPO3", "ORCID API", "SCSS", "Figma"]
 tags: ["API Integration", "UI Design", "Database design"]
 challenge: "Automate the synchronization of researcher publications between ORCID and the institutional TYPO3 website, eliminating manual updates while enriching researcher profiles with Open Science metadata."

@@ -2,8 +2,11 @@
 title: "Resorts Booking Funnel"
 subtitle: "UX optimization of a mountain resort's booking funnel"
 category: "UX Research · UX/UI Design"
-year: "2022"
-roles: ["UX Designer", "UX Researcher", "UI Designer"]
+role: "UX Designer"
+responsibilities: ["UX research", "Information architecture", "Wireframes and UI"]
+context: "Mountain holiday residences, TYPO3 site with Protel booking"
+timeline: "2022"
+keyResult: "A booking funnel measurable step by step"
 stack: ["TYPO3", "Protel"]
 tags: ["UX Research", "Information Architecture", "UI Design"]
 challenge: "Increase direct bookings on the resort's website by taking market share from booking platforms that charge a commission on each conversion."

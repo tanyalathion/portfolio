@@ -1,0 +1,32 @@
+---
+// Sommaire de l'étude, posé sur un sentier : le trait plein avance jusqu'à la section lue
+interface Item {
+  slug: string
+  text: string
+}
+
+interface Props {
+  items: Item[]
+}
+
+const { items } = Astro.props
+---
+
+<nav class="case-toc" aria-label="Contents" data-toc>
+  <ol>
+    {items.map((item, i) => (
+      <li class:list={['case-toc__item', i === 0 && 'is-active']}>
+        <a href={`#${item.slug}`} data-toc-link={item.slug}>
+          <span class="case-toc__dot" aria-hidden="true"></span>
+          <span class="case-toc__label">{item.text}</span>
+        </a>
+      </li>
+    ))}
+  </ol>
+  <span class="case-toc__progress" aria-hidden="true" data-toc-progress></span>
+</nav>
+
+<script>
+  import { initTocs } from '../../scripts/toc'
+  initTocs()
+</script>

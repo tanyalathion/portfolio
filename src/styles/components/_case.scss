@@ -1,23 +1,76 @@
 @use '../tokens' as *;
 @use '../typography' as *;
 
-// Une colonne de lecture de 680 px, des visuels qui débordent à 1040 px
+// Une colonne de lecture de 680 px, des visuels qui débordent à 760 px
 $measure: 680px;
-$wide: 1040px;
+$wide: 760px;
+$sticky-top: 104px; // sous la sous-navigation
 
+// Ordinateur : sommaire | lecture | infos. La lecture reste centrée.
+// Sous 1200 px : une seule colonne, les infos passent entre l'en-tête et le texte.
 .case {
-  padding: 72px 24px 120px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, $measure) minmax(0, 1fr);
+  grid-template-areas:
+    'toc hero meta'
+    'toc body meta';
+  column-gap: 64px;
+  padding: 72px $gutter 120px;
   view-transition-name: case-body;
+
+  &__toc {
+    grid-area: toc;
+    align-self: start;
+    position: sticky;
+    top: $sticky-top;
+    justify-self: start;
+    width: 200px;
+  }
+
+  &__hero {
+    grid-area: hero;
+  }
+
+  &__meta {
+    grid-area: meta;
+    align-self: start;
+    position: sticky;
+    top: $sticky-top;
+    justify-self: end;
+    width: 240px;
+  }
+
+  &__body {
+    grid-area: body;
+  }
+
+  @media (max-width: $bp-wide) {
+    grid-template-columns: minmax(0, $measure);
+    grid-template-areas:
+      'hero'
+      'meta'
+      'body';
+    justify-content: center;
+
+    &__toc {
+      display: none;
+    }
+
+    &__meta {
+      position: static;
+      width: auto;
+      justify-self: stretch;
+      margin-top: 40px;
+    }
+  }
 
   @media (max-width: $bp-mobile) {
     padding: 40px $gutter-mobile 96px;
   }
 }
 
+// En-tête : catégorie, titre, chapô, défi et résultats
 .case-hero {
-  max-width: $measure;
-  margin: 0 auto;
-
   &__category {
     margin-bottom: 20px;
     font-size: 14px;
@@ -41,38 +94,6 @@ $wide: 1040px;
     }
   }
 
-  &__meta {
-    margin: 40px 0 0;
-    padding: 20px 0;
-    border-top: 1px solid $line;
-    border-bottom: 1px solid $line;
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 16px 24px;
-
-    @media (max-width: $bp-mobile) {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-
-  &__meta-item {
-    &--wide {
-      grid-column: span 2;
-    }
-
-    dt {
-      font-size: 13px;
-      color: $ink-faint;
-    }
-
-    dd {
-      margin: 4px 0 0;
-      font-size: 15px;
-      line-height: 1.4;
-      font-weight: 500;
-    }
-  }
-
   &__summary {
     margin-top: 40px;
     padding-top: 20px;
@@ -85,6 +106,10 @@ $wide: 1040px;
       line-height: 1.45;
       font-weight: 500;
       letter-spacing: -0.01em;
+
+      @media (max-width: $bp-mobile) {
+        font-size: 19px;
+      }
     }
   }
 
@@ -97,8 +122,7 @@ $wide: 1040px;
 
 // Le contenu Markdown
 .prose {
-  max-width: $measure;
-  margin: 64px auto 0;
+  margin-top: 64px;
   font-size: $text-read;
   line-height: $text-read-leading;
   color: #2A2925;

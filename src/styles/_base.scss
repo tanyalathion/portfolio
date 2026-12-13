@@ -7,6 +7,16 @@
   box-sizing: border-box;
 }
 
+// Les ancres du sommaire s'arrêtent sous la sous-navigation collante
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 104px;
+
+  @media (prefers-reduced-motion: reduce) {
+    scroll-behavior: auto;
+  }
+}
+
 body {
   margin: 0;
 }

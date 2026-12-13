@@ -1,6 +1,8 @@
 ---
 import Base from '../../layouts/Base.astro'
 import CaseNav from '../../components/molecules/CaseNav.astro'
+import CaseToc from '../../components/molecules/CaseToc.astro'
+import CaseMeta from '../../components/molecules/CaseMeta.astro'
 import CaseHero from '../../components/organisms/CaseHero.astro'
 import { getCollection, render } from 'astro:content'
 import { getMapCases } from '../../lib/cases'
@@ -14,9 +16,18 @@ export async function getStaticPaths() {
 }
 
 const { entry } = Astro.props
-const { Content } = await render(entry)
+const { Content, headings } = await render(entry)
 const nav = (await getMapCases()).map((c) => ({ slug: c.id, title: c.data.title }))
 const d = entry.data
+
+// Sommaire : le défi et les résultats, puis les intertitres H2.
+// On garde ce qui précède les deux-points (« Strategy: define… » → « Strategy »).
+const toc = [
+  { slug: 'overview', text: 'Overview' },
+  ...headings
+    .filter((h) => h.depth === 2)
+    .map((h) => ({ slug: h.slug, text: h.text.split(':')[0].trim() })),
+]
 ---
 
 <Base title={`${d.title} — Tanya Lathion`} description={d.subtitle}>
@@ -25,17 +36,33 @@ const d = entry.data
   </div>
 
   <article class="case">
-    <CaseHero
-      category={d.category}
-      title={d.title}
-      subtitle={d.subtitle}
-      roles={d.roles}
-      year={d.year}
-      stack={d.stack}
-      challenge={d.challenge}
-      results={d.results}
-    />
-    <div class="prose">
+    <aside class="case__toc">
+      <CaseToc items={toc} />
+    </aside>
+
+    <div class="case__hero">
+      <CaseHero
+        category={d.category}
+        title={d.title}
+        subtitle={d.subtitle}
+        challenge={d.challenge}
+        results={d.results}
+      />
+    </div>
+
+    <aside class="case__meta" aria-label="Project details">
+      <CaseMeta
+        role={d.role}
+        responsibilities={d.responsibilities}
+        context={d.context}
+        team={d.team}
+        timeline={d.timeline}
+        keyResult={d.keyResult}
+        stack={d.stack}
+      />
+    </aside>
+
+    <div class="case__body prose">
       <Content />
     </div>
   </article>

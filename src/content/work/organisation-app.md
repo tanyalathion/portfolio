@@ -2,9 +2,13 @@
 title: "App for parents"
 subtitle: "Organization app for co-parents"
 category: "UX Design · Full-stack dev"
-year: "2024"
-roles: ["UX Designer", "Product Owner", "Full-stack Developer"]
-stack: ["Ruby on Rails", "Bootstrap", "Figma"]
+role: "Product Design Engineer"
+responsibilities: ["UX Design", "Full-stack development", "UI Design"]
+context: "Mobile app to share chores between co-parents"
+team: "Squad of 4 junior developers"
+timeline: "2024 · 9 months"
+keyResult: "55% of testers ready to pay"
+stack: ["Ruby on Rails", "Swift/SwiftUI", "Bootstrap", "Figma"]
 tags: ["Product Design", "Database design", "Full-stack development"]
 challenge: "Build a full app in two weeks with a squad of 4 junior developers, despite losing one third of the team at kickoff."
 results: "80% of testers expressed interest in downloading as a native app. 55% said they were ready to pay for the service."

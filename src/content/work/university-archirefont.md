@@ -2,10 +2,14 @@
 title: "Website Information Architecture"
 subtitle: "Information architecture redesign for an online university institute"
 category: "Information Architecture · UX Strategy"
-year: "2026"
-roles: ["Product Owner", "UX Strategist", "Content Strategist"]
+role: "Product Designer"
+responsibilities: ["UI Design", "Tree testing", "Trilingual writing guide"]
+context: "Online university institute preparing its accreditation"
+team: "Agency :ratio, heads of department"
+timeline: "2026"
+keyResult: "Navigation validated by 100 visitors"
 stack: ["TYPO3"]
-tags: ["Information Architecture", "UX Research", "Content Strategy", "Multilingual"]
+tags: ["Information Architecture", "UX Research", "Content Strategy", "UI Design"]
 challenge: "Lay the foundations of a website that supports Nomen University's ambitions, as the institute prepares its accreditation as a university."
 results: "Shared stakeholder vision before the first mockup, a navigation validated by 100 visitors through tree testing, and a trilingual web writing guide for all contributors."
 order: 2 
