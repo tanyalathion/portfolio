@@ -7,7 +7,7 @@ responsibilities: ["UI Design", "Tree testing", "Trilingual writing guide"]
 context: "Online university institute preparing its accreditation"
 team: "Agency :ratio, heads of department, professors, 2 developers"
 timeline: "2026 · 6 months"
-keyResult: "Navigation validated by 100 visitors"
+keyResult: "visits related to research x2.5 in 6 months"
 stack: ["TYPO3"]
 tags: ["Information Architecture", "UX Research", "Content Strategy", "UI Design"]
 challenge: "Lay the foundations of a website that supports Nomen University's ambitions, as the institute prepares its accreditation as a university."
