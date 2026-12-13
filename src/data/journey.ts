@@ -14,7 +14,7 @@ export const education: JourneyPoint[] = [
   { label: 'UX Design', title: 'UX Designer Diploma', meta: 'SAWI · 2022', x: 22.5, y: 70, anchor: 'center' },
   { label: 'ExM Digital Communication', title: 'Executive Master in Digital Communication', meta: 'CREA Geneva · 2022', x: 40.83, y: 75, anchor: 'center' },
   { label: 'Web Development', title: 'Full-stack Web Development', meta: 'Le Wagon · 2023', x: 59.17, y: 55, anchor: 'center' },
-  { label: 'MA Interaction Design', title: 'Master in Design: Interaction, Innovation, Service (VAE)', meta: 'Université Bordeaux Montaigne', badge: 'In progress', x: 76, y: 41, anchor: 'center' },
+  { label: 'UX Design', title: 'Google UX Design Professional Certificate', meta: 'Google · 2025', x: 76, y: 41, anchor: 'center' },
   { label: 'BSc Psychology', title: 'Bachelor in Psychology', meta: 'UniDistance Suisse', badge: 'In progress', x: 96.67, y: 20, anchor: 'right' },
 ]
 
